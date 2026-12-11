@@ -1,0 +1,342 @@
+
+/* =========================
+   Expense Tracker
+   Maroon + Cream + Gold
+   Responsive Layout
+   ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fff8e7;
+  color: #2b1b1b;
+}
+
+/* Main application */
+.expense-tracker {
+  width: min(1200px, 94%);
+  margin: 35px auto;
+  padding: 25px;
+  background-color: #fffdf7;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgba(74, 20, 32, 0.2);
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* Summary occupies full width */
+.summary {
+  grid-column: 1 / -1;
+  border: 3px solid #d4a017;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.summary h2 {
+  text-align: center;
+  color: #6b1e2b;
+  font-size: 28px;
+  margin: 5px 0 20px;
+}
+
+.summary-box {
+  text-align: center;
+}
+
+.balance p {
+  margin: 0;
+  font-weight: bold;
+  color: #6b1e2b;
+}
+
+.balance h1 {
+  margin: 5px 0 20px;
+  font-size: 36px;
+  color: #4a1420;
+}
+
+.summary h3 {
+  color: #d4a017;
+  text-align: right;
+  margin: 0 5px 15px;
+  font-size: 18px;
+}
+
+.income-expense {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  background-color: #fff8e7;
+  border-radius: 15px;
+  padding: 18px;
+  box-shadow: 0 3px 10px rgba(74, 20, 32, 0.15);
+}
+
+.income-expense h4 {
+  margin: 0 0 8px;
+  color: #4a1420;
+}
+
+.income {
+  color: #8a6d1d;
+  font-size: 24px;
+  margin: 0;
+}
+
+.expense {
+  color: #8b2635;
+  font-size: 24px;
+  margin: 0;
+}
+
+/* Expense History */
+.expense-list {
+  min-width: 0;
+  border: 3px solid #6b1e2b;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.expense-list h2 {
+  margin: 0;
+  color: #4a1420;
+}
+
+.expense-list h3 {
+  text-align: right;
+  color: #d4a017;
+  border-bottom: 2px solid #ead9a8;
+  padding-bottom: 8px;
+  margin: 8px 0 18px;
+}
+
+/* Transaction */
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background-color: #fffdf7;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(74, 20, 32, 0.15);
+  overflow-wrap: anywhere;
+}
+
+.income-item {
+  border-left: 5px solid #16a34a;
+}
+
+.expense-item {
+  border-left: 5px solid #dc2626;
+}
+
+.transaction span {
+  font-size: 16px;
+}
+
+.transaction-details {
+  min-width: 0;
+}
+
+.transaction-details p {
+  color: #777;
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+.transaction-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.transaction button {
+  background-color: #6b1e2b;
+  color: #fffdf7;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.transaction button:hover {
+  background-color: #4a1420;
+}
+
+/* Add Transaction */
+.add-expense {
+  min-width: 0;
+  border: 3px solid #d4a017;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.add-expense h2 {
+  margin: 0;
+  color: #4a1420;
+}
+
+.add-expense h3 {
+  text-align: right;
+  color: #6b1e2b;
+  border-bottom: 2px solid #ead9a8;
+  padding-bottom: 8px;
+  margin: 8px 0 18px;
+}
+
+.form-box {
+  background-color: #fffdf7;
+  padding: 18px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(74, 20, 32, 0.15);
+}
+
+.form-box label {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 7px;
+  color: #4a1420;
+}
+
+.form-box input[type="text"],
+.form-box input[type="number"],
+.form-box input[type="date"],
+.form-box select {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 15px;
+  border: 1px solid #d8c9b0;
+  border-radius: 7px;
+  font-size: 14px;
+  background-color: #fff8e7;
+  font-family: inherit;
+}
+
+.radio-option {
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-box button {
+  width: 100%;
+  background-color: #6b1e2b;
+  color: #fffdf7;
+  border: none;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  background-color: #4a1420;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  background: #fff8e7;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+/* Validation error */
+.error-message {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .expense-tracker {
+    width: 94%;
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .summary h2 {
+    font-size: 25px;
+  }
+
+  .income {
+    font-size: 21px;
+  }
+
+  .expense {
+    font-size: 21px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .expense-tracker {
+    width: 94%;
+    margin: 15px auto;
+    padding: 14px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    border-radius: 15px;
+  }
+
+  .summary {
+    grid-column: auto;
+    padding: 14px;
+  }
+
+  .summary h2 {
+    font-size: 23px;
+  }
+
+  .balance h1 {
+    font-size: 30px;
+  }
+
+  .income-expense {
+    padding: 12px 6px;
+    gap: 8px;
+  }
+
+  .income-expense h4 {
+    font-size: 13px;
+  }
+
+  .income,
+  .expense {
+    font-size: 19px;
+  }
+
+  .expense-list,
+  .add-expense {
+    padding: 13px;
+  }
+
+  .transaction {
+    padding: 11px;
+    flex-wrap: wrap;
+  }
+
+  .transaction-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .form-box {
+    padding: 12px;
+  }
+}
